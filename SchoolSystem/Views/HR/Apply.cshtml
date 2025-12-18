@@ -1,0 +1,51 @@
+﻿@model SchoolSystem.Models.LeaveRequest
+
+@{
+    ViewData["Title"] = "تقديم طلب إجازة";
+}
+
+<div class="max-w-2xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="p-6 border-b border-slate-100 bg-slate-50">
+        <h3 class="font-bold text-xl text-slate-800">نموذج طلب إجازة</h3>
+        <p class="text-sm text-slate-500">يرجى تعبئة البيانات بدقة ليتم مراجعتها من قبل الإدارة</p>
+    </div>
+
+    <form asp-action="Apply" class="p-8 space-y-6">
+        <div class="space-y-2">
+            <label asp-for="LeaveType" class="block text-sm font-medium text-slate-700"></label>
+            <select asp-for="LeaveType" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="Annual">إجازة سنوية</option>
+                <option value="Sick">إجازة مرضية</option>
+                <option value="Emergency">إجازة طارئة</option>
+                <option value="Unpaid">إجازة بدون راتب</option>
+            </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-2">
+                <label asp-for="StartDate" class="block text-sm font-medium text-slate-700">من تاريخ</label>
+                <input asp-for="StartDate" type="date" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+            <div class="space-y-2">
+                <label asp-for="EndDate" class="block text-sm font-medium text-slate-700">إلى تاريخ</label>
+                <input asp-for="EndDate" type="date" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+        </div>
+
+        <div class="space-y-2">
+            <label asp-for="Reason" class="block text-sm font-medium text-slate-700">سبب الإجازة</label>
+            <textarea asp-for="Reason" rows="3" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+            <a asp-action="Index" class="px-6 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50">إلغاء</a>
+            <button type="submit" class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium">إرسال الطلب</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

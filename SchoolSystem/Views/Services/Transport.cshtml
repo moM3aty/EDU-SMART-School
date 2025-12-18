@@ -1,0 +1,53 @@
+﻿@model IEnumerable<SchoolSystem.Models.Bus>
+
+@{
+    ViewData["Title"] = "النقل المدرسي";
+}
+
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+        <i data-lucide="bus" class="text-yellow-600"></i>
+        إدارة الحافلات
+    </h2>
+    <a asp-action="CreateBus" class="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-900 font-medium shadow-sm flex items-center gap-2">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        إضافة حافلة
+    </a>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @foreach (var bus in Model)
+    {
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-all">
+            <div class="flex justify-between items-start mb-4">
+                <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-lg flex items-center justify-center">
+                    <i data-lucide="bus" class="w-6 h-6"></i>
+                </div>
+                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-bold">@bus.Status</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 mb-1">@bus.RouteName</h3>
+            <p class="text-slate-500 text-sm font-mono mb-4 bg-slate-50 inline-block px-2 py-1 rounded">@bus.PlateNumber</p>
+
+            <div class="space-y-2 border-t border-slate-100 pt-4 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-slate-500">السائق:</span>
+                    <span class="font-medium text-slate-800">@bus.DriverName</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">الهاتف:</span>
+                    <span class="font-medium text-slate-800" dir="ltr">@bus.DriverPhone</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">السعة:</span>
+                    <span class="font-medium text-slate-800">@bus.Capacity طالب</span>
+                </div>
+            </div>
+
+            <button class="w-full mt-4 py-2 border border-slate-200 text-slate-600 rounded-lg hover:bg-slate-50 text-sm font-medium flex items-center justify-center gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                تتبع الموقع
+            </button>
+        </div>
+    }
+</div>

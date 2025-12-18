@@ -1,0 +1,92 @@
+﻿@{
+    Layout = null; // لا نستخدم الـ Layout الرئيسي هنا
+    ViewData["Title"] = "تسجيل الدخول";
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تسجيل الدخول - EDU SMART</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white rounded-2xl shadow-2xl flex w-full max-w-4xl overflow-hidden min-h-[500px]">
+
+        <!-- القسم الأيمن: النموذج -->
+        <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+            <div class="mb-8 text-center md:text-right">
+                <h1 class="text-3xl font-bold text-slate-800 mb-2">مرحباً بك مجدداً</h1>
+                <p class="text-slate-500">يرجى إدخال بيانات حسابك للدخول للنظام</p>
+            </div>
+
+            <form action="/Account/Login" method="post" class="space-y-6">
+                @Html.AntiForgeryToken()
+
+                <!-- رسائل الخطأ -->
+                <div class="text-red-500 text-sm font-medium" role="alert">
+                    @Html.ValidationSummary(true)
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">البريد الإلكتروني</label>
+                    <input type="email" name="email" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="name@school.com" />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">كلمة المرور</label>
+                    <input type="password" name="password" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="••••••••" />
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="rememberMe" value="true" class="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500">
+                        <span class="text-sm text-slate-600">تذكرني</span>
+                    </label>
+                    <a href="#" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">نسيت كلمة المرور؟</a>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-indigo-600 text-white rounded-lg font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all">
+                    تسجيل الدخول
+                </button>
+            </form>
+
+            <div class="mt-8 text-center text-sm text-slate-400">
+                <p>&copy; 2025 EDU SMART School Management System</p>
+            </div>
+        </div>
+
+        <!-- القسم الأيسر: صورة أو جرافيك -->
+        <div class="hidden md:flex w-1/2 bg-indigo-600 text-white p-12 flex-col justify-between relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-indigo-600 to-purple-700 opacity-90"></div>
+            <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+
+            <div class="relative z-10">
+                <h2 class="text-2xl font-bold tracking-wider mb-2">EDU SMART</h2>
+                <div class="h-1 w-12 bg-white/30 rounded-full"></div>
+            </div>
+
+            <div class="relative z-10">
+                <h3 class="text-3xl font-bold mb-4 leading-tight">إدارة مدرسية ذكية لمستقبل تعليمي أفضل</h3>
+                <p class="text-indigo-100 leading-relaxed">نظام متكامل يربط بين الإدارة، المعلمين، الطلاب وأولياء الأمور في منصة واحدة سهلة الاستخدام.</p>
+            </div>
+
+            <div class="relative z-10 flex gap-2">
+                <div class="w-2 h-2 rounded-full bg-white"></div>
+                <div class="w-2 h-2 rounded-full bg-white/50"></div>
+                <div class="w-2 h-2 rounded-full bg-white/50"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

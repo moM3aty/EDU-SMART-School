@@ -1,0 +1,81 @@
+﻿@model IEnumerable<SchoolSystem.Models.StudentFee>
+
+@{
+    ViewData["Title"] = "الإدارة المالية";
+}
+
+<div class="flex justify-between items-end mb-6">
+    <div>
+        <h2 class="text-2xl font-bold text-slate-800">سجل الرسوم والمصروفات</h2>
+        <p class="text-slate-500 mt-1">متابعة المستحقات المالية وحالة الدفع للطلاب</p>
+    </div>
+    <a asp-action="Create" class="px-5 py-2.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium shadow-md shadow-emerald-200 transition-all flex items-center gap-2">
+        <i data-lucide="receipt" class="w-5 h-5"></i>
+        إضافة رسم جديد
+    </a>
+</div>
+
+<!-- ملخص سريع -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+            <p class="text-slate-500 text-sm">إجمالي المستحقات</p>
+            <p class="text-xl font-bold text-slate-800">$@Model.Sum(x => x.TotalAmount)</p>
+        </div>
+        <div class="p-3 bg-blue-50 text-blue-600 rounded-lg"><i data-lucide="dollar-sign" class="w-6 h-6"></i></div>
+    </div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+            <p class="text-slate-500 text-sm">تم تحصيله</p>
+            <p class="text-xl font-bold text-emerald-600">$@Model.Sum(x => x.PaidAmount)</p>
+        </div>
+        <div class="p-3 bg-emerald-50 text-emerald-600 rounded-lg"><i data-lucide="check-circle" class="w-6 h-6"></i></div>
+    </div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+            <p class="text-slate-500 text-sm">المتأخرات</p>
+            <p class="text-xl font-bold text-red-600">$@Model.Where(x => DateTime.Now > x.DueDate && x.PaidAmount < x.TotalAmount).Sum(x => x.TotalAmount - x.PaidAmount)</p>
+        </div>
+        <div class="p-3 bg-red-50 text-red-600 rounded-lg"><i data-lucide="alert-circle" class="w-6 h-6"></i></div>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-right">
+            <thead class="bg-slate-50 text-slate-600 text-sm font-bold border-b border-slate-200">
+                <tr>
+                    <th class="px-6 py-4">اسم الطالب</th>
+                    <th class="px-6 py-4">البند</th>
+                    <th class="px-6 py-4">المبلغ الكلي</th>
+                    <th class="px-6 py-4">المدفوع</th>
+                    <th class="px-6 py-4">تاريخ الاستحقاق</th>
+                    <th class="px-6 py-4">الحالة</th>
+                    <th class="px-6 py-4">إجراء</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @foreach (var item in Model)
+                {
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="px-6 py-4 font-medium text-slate-800">@item.Student.FirstName @item.Student.LastName</td>
+                        <td class="px-6 py-4 text-slate-600">@item.Title</td>
+                        <td class="px-6 py-4 font-bold text-slate-800">$@item.TotalAmount</td>
+                        <td class="px-6 py-4 text-emerald-600">$@item.PaidAmount</td>
+                        <td class="px-6 py-4 text-slate-500 text-sm">@item.DueDate.ToShortDateString()</td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold
+                                    @(item.Status == "مدفوع بالكامل" ? "bg-emerald-100 text-emerald-700" :
+                                                                    item.Status == "متأخر" ? "bg-red-100 text-red-700" : "bg-yellow-100 text-yellow-700")">
+                            @item.Status
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <button class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">تسجيل دفع</button>
+                    </td>
+                </tr>
+                                }
+            </tbody>
+        </table>
+    </div>
+</div>

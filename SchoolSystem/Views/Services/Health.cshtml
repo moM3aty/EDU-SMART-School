@@ -1,0 +1,58 @@
+﻿@model IEnumerable<SchoolSystem.Models.HealthRecord>
+
+@{
+    ViewData["Title"] = "الصحة المدرسية";
+}
+
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+            <i data-lucide="stethoscope" class="text-rose-500"></i>
+            عيادة المدرسة
+        </h2>
+        <p class="text-slate-500">سجل الحالات الطبية وزيارات الطلاب</p>
+    </div>
+    <a asp-action="CreateHealthRecord" class="px-4 py-2 bg-rose-600 text-white rounded-lg hover:bg-rose-700 font-medium shadow-sm flex items-center gap-2">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        تسجيل حالة جديدة
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <table class="w-full text-right">
+        <thead class="bg-slate-50 text-slate-600 text-sm font-bold border-b border-slate-200">
+            <tr>
+                <th class="px-6 py-4">الطالب</th>
+                <th class="px-6 py-4">نوع الحالة</th>
+                <th class="px-6 py-4">التفاصيل / التشخيص</th>
+                <th class="px-6 py-4">الإجراء / الدواء</th>
+                <th class="px-6 py-4">التاريخ</th>
+                <th class="px-6 py-4">تنبيه</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+            @foreach (var item in Model)
+            {
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="px-6 py-4 font-bold text-slate-800">@item.Student?.FirstName @item.Student?.LastName</td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800">
+                            @item.Type
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-slate-600 text-sm">@item.Description</td>
+                    <td class="px-6 py-4 text-emerald-600 text-sm font-medium">@item.ActionTaken</td>
+                    <td class="px-6 py-4 text-slate-500 text-sm" dir="ltr">@item.Date.ToString("yyyy/MM/dd")</td>
+                    <td class="px-6 py-4">
+                        @if (item.IsEmergency)
+                        {
+                            <span class="text-red-600 flex items-center gap-1 font-bold text-xs animate-pulse">
+                                <i data-lucide="alert-triangle" class="w-4 h-4"></i> حالة طارئة
+                            </span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

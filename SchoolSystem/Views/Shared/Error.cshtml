@@ -1,0 +1,22 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "خطأ";
+}
+
+<div class="text-center py-20">
+    <h1 class="text-4xl font-bold text-red-600 mb-4">حدث خطأ ما!</h1>
+    <h2 class="text-xl text-slate-600 mb-8">واجه النظام مشكلة غير متوقعة أثناء معالجة طلبك.</h2>
+
+    @if (Model.ShowRequestId)
+    {
+        <div class="bg-slate-100 p-4 rounded-lg inline-block text-left mb-8">
+            <p class="font-mono text-sm text-slate-500">
+                <strong>Request ID:</strong> @Model.RequestId
+            </p>
+        </div>
+    }
+
+    <div>
+        <a href="/" class="text-indigo-600 hover:underline font-medium">العودة للصفحة الرئيسية</a>
+    </div>
+</div>

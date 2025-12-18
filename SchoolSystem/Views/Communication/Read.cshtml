@@ -1,0 +1,40 @@
+﻿@model SchoolSystem.Models.Message
+
+@{
+    ViewData["Title"] = "قراءة الرسالة";
+}
+
+<div class="max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <!-- رأس الرسالة -->
+    <div class="bg-slate-50 p-6 border-b border-slate-200">
+        <div class="flex justify-between items-start mb-4">
+            <h2 class="text-2xl font-bold text-slate-800">@Model.Subject</h2>
+            <a asp-action="Inbox" class="text-slate-500 hover:text-indigo-600 flex items-center gap-1 text-sm">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i> عودة للبريد
+            </a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-lg">
+                @(Model.Sender?.Email?.Substring(0, 1).ToUpper() ?? "?")
+            </div>
+            <div>
+                <p class="font-bold text-slate-700">من: <span class="font-normal text-slate-600">@Model.Sender?.Email</span></p>
+                <p class="text-xs text-slate-500" dir="ltr">@Model.SentDate.ToString("yyyy/MM/dd hh:mm tt")</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- نص الرسالة -->
+    <div class="p-8 text-slate-800 leading-relaxed min-h-[200px] whitespace-pre-wrap">
+        @Model.Body
+    </div>
+
+    <!-- التذييل (زر الرد) -->
+    <div class="bg-slate-50 p-6 border-t border-slate-200 flex justify-end">
+        <a asp-action="Compose" asp-route-replyTo="@Model.SenderId" class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium flex items-center gap-2">
+            <i data-lucide="reply" class="w-4 h-4"></i>
+            رد على الرسالة
+        </a>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+﻿@model IEnumerable<SchoolSystem.Models.ExamResult>
+
+@{
+    ViewData["Title"] = "كشف الدرجات";
+}
+
+<div class="mb-8 text-center">
+    <div class="w-20 h-20 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-white shadow-lg">
+        <i data-lucide="graduation-cap" class="w-10 h-10"></i>
+    </div>
+    <h2 class="text-3xl font-bold text-slate-800">سجل الدرجات الأكاديمي</h2>
+    <p class="text-slate-500 mt-2">تقرير شامل بنتائج الاختبارات والتقييمات</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <!-- بطاقة الملخص -->
+    <div class="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-xl p-6 text-white shadow-lg">
+        <h3 class="text-lg font-bold mb-4 opacity-90">الأداء العام</h3>
+        <div class="flex justify-between items-end">
+            <div>
+                <span class="text-4xl font-bold">@Model.Count()</span>
+                <span class="text-indigo-200 text-sm block">اختبارات تم إنجازها</span>
+            </div>
+            <div class="text-left">
+                @{
+                    var totalScore = Model.Sum(x => x.Score);
+                    var totalMax = Model.Sum(x => x.Exam.MaxScore);
+                    var percentage = totalMax > 0 ? (totalScore / totalMax) * 100 : 0;
+                }
+                <span class="text-4xl font-bold">@percentage.ToString("0.#")%</span>
+                <span class="text-indigo-200 text-sm block">المعدل التراكمي</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="bg-white p-12 text-center rounded-xl border border-dashed border-slate-300">
+        <p class="text-slate-500">لم يتم رصد أي درجات حتى الآن.</p>
+    </div>
+}
+else
+{
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <table class="w-full text-right">
+            <thead class="bg-slate-50 text-slate-600 text-sm uppercase font-bold border-b border-slate-200">
+                <tr>
+                    <th class="px-6 py-4">المادة</th>
+                    <th class="px-6 py-4">الاختبار</th>
+                    <th class="px-6 py-4">التاريخ</th>
+                    <th class="px-6 py-4">الدرجة</th>
+                    <th class="px-6 py-4">التقدير</th>
+                    <th class="px-6 py-4">ملاحظات</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @foreach (var item in Model)
+                {
+                    var percent = (item.Score / item.Exam.MaxScore) * 100;
+                    string gradeColor = percent >= 90 ? "text-emerald-600 bg-emerald-50" :
+                    percent >= 75 ? "text-blue-600 bg-blue-50" :
+                    percent >= 50 ? "text-orange-600 bg-orange-50" : "text-red-600 bg-red-50";
+                    string gradeLabel = percent >= 90 ? "ممتاز" : percent >= 75 ? "جيد جداً" : percent >= 50 ? "جيد" : "ضعيف";
+
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="px-6 py-4 font-bold text-slate-800">@item.Exam.Subject?.Name</td>
+                        <td class="px-6 py-4 text-slate-600">@item.Exam.Title</td>
+                        <td class="px-6 py-4 text-sm text-slate-500" dir="ltr">@item.Exam.ExamDate.ToString("yyyy/MM/dd")</td>
+                        <td class="px-6 py-4 font-bold text-slate-800">
+                            @item.Score <span class="text-xs text-slate-400 font-normal">/ @item.Exam.MaxScore</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold @gradeColor">
+                                @gradeLabel
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-slate-500 italic">
+                            @item.TeacherFeedback
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

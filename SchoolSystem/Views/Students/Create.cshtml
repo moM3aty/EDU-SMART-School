@@ -1,0 +1,109 @@
+﻿@model SchoolSystem.Models.Student
+
+@{
+    ViewData["Title"] = "تسجيل طالب جديد";
+}
+
+<div class="max-w-5xl mx-auto">
+    <!-- Breadcrumb -->
+    <nav class="flex mb-6 text-sm text-slate-500">
+        <span class="hover:text-indigo-600 cursor-pointer">الإدارة</span>
+        <span class="mx-2">/</span>
+        <span class="hover:text-indigo-600 cursor-pointer">الطلاب</span>
+        <span class="mx-2">/</span>
+        <span class="text-slate-800 font-medium">تسجيل جديد</span>
+    </nav>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+            <div>
+                <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <i data-lucide="user-plus" class="text-indigo-600 w-6 h-6"></i>
+                    بيانات الطالب الجديد
+                </h3>
+                <p class="text-slate-500 text-sm mt-1">يرجى تعبئة استمارة التسجيل بدقة لضمان صحة البيانات</p>
+            </div>
+        </div>
+
+        <form asp-action="Create" class="p-8">
+            <div asp-validation-summary="ModelOnly" class="text-red-500 mb-6 bg-red-50 p-4 rounded-lg border border-red-100 text-sm font-medium"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- القسم الأول: المعلومات الشخصية -->
+                <div class="space-y-6">
+                    <h4 class="font-bold text-slate-700 border-b pb-2">المعلومات الشخصية</h4>
+
+                    <div class="space-y-2">
+                        <label asp-for="FirstName" class="block text-sm font-medium text-slate-700"></label>
+                        <input asp-for="FirstName" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder-slate-400" placeholder="مثال: محمد" />
+                        <span asp-validation-for="FirstName" class="text-red-500 text-xs"></span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label asp-for="LastName" class="block text-sm font-medium text-slate-700"></label>
+                        <input asp-for="LastName" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder-slate-400" placeholder="مثال: العمري" />
+                        <span asp-validation-for="LastName" class="text-red-500 text-xs"></span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label asp-for="NationalId" class="block text-sm font-medium text-slate-700"></label>
+                        <input asp-for="NationalId" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" />
+                        <span asp-validation-for="NationalId" class="text-red-500 text-xs"></span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label asp-for="DateOfBirth" class="block text-sm font-medium text-slate-700"></label>
+                        <input asp-for="DateOfBirth" type="date" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" />
+                        <span asp-validation-for="DateOfBirth" class="text-red-500 text-xs"></span>
+                    </div>
+                </div>
+
+                <!-- القسم الثاني: المعلومات الأكاديمية وولي الأمر -->
+                <div class="space-y-6">
+                    <h4 class="font-bold text-slate-700 border-b pb-2">المعلومات الأكاديمية وولي الأمر</h4>
+
+                    <div class="space-y-2">
+                        <label asp-for="GradeLevel" class="block text-sm font-medium text-slate-700"></label>
+                        <select asp-for="GradeLevel" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all bg-white">
+                            <option value="">-- اختر المرحلة الدراسية --</option>
+                            <option value="Primary">المرحلة الابتدائية</option>
+                            <option value="Middle">المرحلة المتوسطة</option>
+                            <option value="Secondary">المرحلة الثانوية</option>
+                        </select>
+                        <span asp-validation-for="GradeLevel" class="text-red-500 text-xs"></span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label asp-for="GuardianName" class="block text-sm font-medium text-slate-700"></label>
+                        <input asp-for="GuardianName" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" />
+                        <span asp-validation-for="GuardianName" class="text-red-500 text-xs"></span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label asp-for="PhoneNumber" class="block text-sm font-medium text-slate-700"></label>
+                        <input asp-for="PhoneNumber" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="05xxxxxxxx" />
+                        <span asp-validation-for="PhoneNumber" class="text-red-500 text-xs"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 flex justify-end gap-4 border-t border-slate-100 pt-6">
+                <a asp-action="Index" class="px-8 py-3 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 font-medium transition-colors">إلغاء الأمر</a>
+                <button type="submit" class="px-8 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium shadow-lg shadow-indigo-200 transition-all flex items-center gap-2 transform hover:-translate-y-1">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                    حفظ وتسجيل الطالب
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // إعادة تفعيل الأيقونات عند تحميل الصفحة جزئياً
+        lucide.createIcons();
+    </script>
+}

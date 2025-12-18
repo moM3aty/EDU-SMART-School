@@ -1,0 +1,55 @@
+﻿@model IEnumerable<SchoolSystem.Models.Message>
+
+@{
+    ViewData["Title"] = "البريد الوارد";
+}
+
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+        <i data-lucide="inbox" class="text-indigo-600"></i>
+        البريد الوارد
+    </h2>
+    <a asp-action="Compose" class="px-5 py-2.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium shadow-sm flex items-center gap-2">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        رسالة جديدة
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    @if (!Model.Any())
+    {
+        <div class="p-12 text-center text-slate-500">
+            <i data-lucide="mail-open" class="w-16 h-16 mx-auto mb-4 text-slate-200"></i>
+            <p>لا توجد رسائل جديدة</p>
+        </div>
+    }
+    else
+    {
+        <div class="divide-y divide-slate-100">
+            @foreach (var item in Model)
+            {
+                <a asp-action="Read" asp-route-id="@item.Id" class="block p-4 hover:bg-slate-50 transition-colors @(item.IsRead ? "" : "bg-indigo-50/40")">
+                    <div class="flex justify-between items-start">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold flex-shrink-0">
+                                @(item.Sender?.Email?.Substring(0, 1).ToUpper() ?? "?")
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-800 mb-1 @(item.IsRead ? "font-medium" : "font-extrabold")">
+                                    @item.Sender?.Email
+                                    @if (!item.IsRead)
+                                    {
+                                        <span class="inline-block w-2 h-2 bg-indigo-600 rounded-full mr-2"></span>
+                                    }
+                                </h4>
+                                <h5 class="text-sm text-slate-800 font-semibold mb-1">@item.Subject</h5>
+                                <p class="text-sm text-slate-500 line-clamp-1">@item.Body</p>
+                            </div>
+                        </div>
+                        <span class="text-xs text-slate-400 whitespace-nowrap">@item.SentDate.ToString("yyyy/MM/dd HH:mm")</span>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+</div>
